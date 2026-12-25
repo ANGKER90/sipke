@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>SIP KE</title>
+<meta name="theme-color" content="#e5391f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SIP KE">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>/* tema dipasang sebelum halaman tampil agar tidak berkedip */
+try { var t = localStorage.getItem('tema') || 'auto'; document.documentElement.dataset.theme = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t; } catch(e) {}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5c.6 2.9 4.9 4.8 4.9 9.8a4.9 4.9 0 0 1-9.8.3c0-2.6 1.2-3.9 2.2-5.3.1 2 .9 3 2 3.5-.7-3-.6-5.6.7-8.3z"/><path fill="#ffb23f" stroke="none" d="M12.2 12c1 1.5 2.4 2.4 2.4 4.2A2.6 2.6 0 0 1 12 19a2.6 2.6 0 0 1-2.6-2.6c0-1.6 1.2-2.6 1.6-3.6.3 1 .8 1.4 1.3 1.6-.2-.8-.3-1.6-.1-2.4z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></symbol>
+  <symbol id="i-bld" viewBox="0 0 24 24"><path d="M4 21V6l8-3v18M12 8h8v13"/><path d="M7 9h2M7 13h2M7 17h2M15 12h2M15 16h2M2 21h20"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="m8.5 12 2 2 4-4.5M9 17.5h6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m20 16-4.5-4.5L7 20"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+</svg>
+
+<div id="splash">
+  <div class="ring"><svg><use href="#i-flame"/></svg></div>
+  <h1 class="sttl"><span style="animation-delay:.5s">S</span><span style="animation-delay:.62s">I</span><span style="animation-delay:.74s">P</span>&nbsp;<span style="animation-delay:.9s">K</span><span style="animation-delay:1.02s">E</span></h1>
+  <div class="akro">
+    <div class="ln" style="--d:1.35s"><b>S</b><span>istem</span></div>
+    <div class="ln" style="--d:1.7s"><b>I</b><span>nspeksi</span></div>
+    <div class="ln" style="--d:2.05s"><b>P</b><span>roteksi</span></div>
+    <div class="ln" style="--d:2.4s"><b>KE</b><span>bakaran</span></div>
+  </div>
+  <div class="bar2" id="splashBar"><i></i></div>
+  <div class="tpick" id="splashTim"><p>Pilih tim pemeriksa</p><div class="tbtn" id="splashTimBtn"></div><small>Tim bisa diganti kapan saja lewat label TIM di kanan atas</small></div>
+</div>
+
+<header>
+  <div class="logo"><svg><use href="#i-flame"/></svg></div>
+  <h1>SIP KE<small>Sistem Inspeksi Proteksi Kebakaran</small></h1>
+  <div class="sp"></div>
+  <span class="net tim" id="timChip" onclick="pilihTim()">TIM -</span>
+  <button class="ic" id="temaBtn" onclick="gantiTema()" aria-label="Mode gelap / terang"><svg class="i"><use href="#i-moon"/></svg></button>
+  <span class="net" id="net">online</span>
+</header>
+
+<nav id="nav">
+  <button data-p="home" class="on"><span class="ib"><svg class="i"><use href="#i-home"/></svg></span>Beranda</button>
+  <button data-p="jadwal"><span class="ib"><svg class="i"><use href="#i-cal"/></svg></span>Jadwal</button>
+  <button data-p="gedung"><span class="ib"><svg class="i"><use href="#i-bld"/></svg></span>Gedung</button>
+  <button data-p="insp"><span class="ib"><svg class="i"><use href="#i-clip"/></svg></span>Inspeksi</button>
+  <button data-p="riwayat"><span class="ib"><svg class="i"><use href="#i-doc"/></svg></span>Riwayat</button>
+  <button data-p="set"><span class="ib"><svg class="i"><use href="#i-set"/></svg></span>Pengaturan</button>
+</nav>
+<main>
+
+<!-- ===== BERANDA ===== -->
+<section class="page on" id="p-home">
+  <div class="hero">
+    <div class="hi" id="heroHi">Selamat datang</div>
+    <h2 id="heroTtl">SIP KE</h2>
+    <div class="topact">
+      <button class="btn w" onclick="newInspeksi()"><svg class="i"><use href="#i-plus"/></svg>Inspeksi Baru</button>
+      <button class="btn g" onclick="formJadwal()"><svg class="i"><use href="#i-cal"/></svg>Jadwalkan Pemeriksaan</button>
+    </div>
+  </div>
+  <div id="webInfo"></div>
+  <div id="draftHome"></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">📅 Jadwal terdekat</h3>
+    <button class="btn sm" onclick="showPage('jadwal')">Semua jadwal</button></div><div id="jadwalHome" class="list" style="margin-top:6px"></div></div>
+  <div id="welcome"></div>
+  <div class="grid stats" id="stats"></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>⏰ Tindak lanjut perbaikan</h3><div id="dueList" class="list"></div></div>
+    <div class="card"><h3>🕒 Inspeksi terakhir</h3><div id="recent" class="list"></div></div>
+  </div>
+  <div class="card row">
+    <button class="btn" onclick="syncSheet()">🔄 Sinkron data gedung</button>
+    <button class="btn" onclick="exportRekap()">📊 Rekap Excel → Drive</button>
+  </div>
+</section>
+
+<!-- ===== JADWAL ===== -->
+<section class="page" id="p-jadwal">
+  <div class="card row">
+    <button class="btn pri" onclick="formJadwal()">➕ Jadwalkan Pemeriksaan</button>
+    <select id="fJ" style="width:auto" onchange="renderJadwal()">
+      <option value="aktif">Terjadwal</option><option value="Selesai">Selesai</option><option value="Batal">Dibatalkan</option><option value="">Semua</option></select>
+  </div>
+  <div class="card list" id="jList"></div>
+</section>
+
+<!-- ===== GEDUNG ===== -->
+<section class="page" id="p-gedung">
+  <div class="card">
+    <div class="row">
+      <input class="grow" id="qG" placeholder="🔎 Cari nama gedung, alamat, tahun…" oninput="renderGedung()">
+      <select id="fFungsi" style="width:auto;max-width:200px" onchange="renderGedung()"></select>
+      <select id="fTahun" style="width:auto" onchange="renderGedung()"></select>
+      <select id="fStat" style="width:auto" onchange="renderGedung()">
+        <option value="">Semua status</option><option value="belum">Belum diperiksa</option>
+        <option value="ada">Ada temuan</option><option value="tanpa">Tanpa temuan</option>
+      </select>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm" onclick="syncSheet()">🔄 Sinkron dari Google Sheets</button>
+      <label class="btn sm" style="margin:0;color:var(--tx)">📥 Impor Excel/CSV<input type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,application/vnd.ms-excel" style="display:none" onchange="imporFile(event)"></label>
+      <button class="btn sm" onclick="openTambahGedung()">➕ Gedung</button>
+    </div>
+    <div class="sm mut" style="margin-top:8px" id="gInfo"></div>
+  </div>
+  <div class="card list" id="gList"></div>
+</section>
+
+<!-- ===== INSPEKSI ===== -->
+<section class="page" id="p-insp">
+  <div class="steps" id="steps">
+    <button data-s="0" class="on">1. Data Gedung</button>
+    <button data-s="1">2. Pemeriksaan</button>
+    <button data-s="2">3. Temuan</button>
+    <button data-s="3">4. Tanda Tangan</button>
+    <button data-s="4">5. BAP</button>
+  </div>
+
+  <div class="step on" data-s="0">
+    <div class="card">
+      <div class="f"><label>Ambil dari data gedung</label>
+        <div class="combo"><input id="pickG" data-combo="gedung" autocomplete="off" placeholder="Ketik atau pilih nama gedung ▾" onchange="pickGedung(this.value)"><button type="button" class="cbtn" tabindex="-1" aria-label="Tampilkan semua pilihan">▾</button></div></div>
+      <div class="grid g2">
+        <div class="f"><label>Tanggal pemeriksaan</label><input type="date" data-b="tanggal"></div>
+        <div class="f"><label>Jam mulai</label><input type="time" data-b="jam"></div>
+        <div class="f" style="grid-column:1/-1"><label>Nama bangunan gedung *</label><input data-b="gedung.nama"></div>
+        <div class="f" style="grid-column:1/-1"><label>Alamat</label><input data-b="gedung.alamat"></div>
+        <div class="f"><label>Kecamatan / Wilayah</label><input data-b="gedung.wilayah"></div>
+        <div class="f"><label>Fungsi bangunan</label><div class="combo"><input data-b="gedung.fungsi" data-combo="fungsi" autocomplete="off" placeholder="ketik atau pilih ▾"><button type="button" class="cbtn" tabindex="-1" aria-label="Tampilkan semua pilihan">▾</button></div></div>
+        <div class="f"><label>Jumlah lantai</label><input data-b="gedung.lantai" inputmode="numeric"></div>
+        <div class="f"><label>Luas bangunan (m²)</label><input data-b="gedung.luas" inputmode="decimal" placeholder="mis. 2500"></div>
+        <div class="f"><label>Luas lahan (m²)</label><input data-b="gedung.luasLahan" inputmode="decimal"></div>
+        <div class="f"><label>Nama penanggung jawab</label><div class="row"><input class="grow" data-b="perwakilan.nama" style="min-width:0" autocomplete="name">
+          <button class="btn btnKontak" onclick="ambilKontak()" title="Ambil dari kontak HP">📇 Kontak</button></div></div>
+        <div class="f"><label>Jabatan penanggung jawab</label><input data-b="perwakilan.jabatan" placeholder="Pemilik, Building Manager…"></div>
+        <div class="f"><label>No. telepon</label><input data-b="gedung.telp" type="tel" inputmode="tel" autocomplete="tel"></div>
+        <div class="f" style="grid-column:1/-1"><label>Koordinat lokasi</label>
+          <div class="row"><input class="grow" data-b="koordinat" placeholder="-6.2, 106.8">
+            <button class="btn" onclick="ambilGPS()">📍 GPS</button></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📨 Dasar pemeriksaan</h3>
+      <div id="jadwalLink"></div>
+      <div class="grid g2">
+        <div class="f" style="grid-column:1/-1"><label>Nomor Surat Tugas</label><input data-b="dasar" placeholder="mis. 800/123/DAMKAR/2026 tanggal …"></div>
+        <div class="f" style="grid-column:1/-1"><label>Pemohon (surat permohonan)</label><input data-b="permohonan.pemohon" placeholder="mis. PT … / Pengelola Gedung"></div>
+        <div class="f"><label>Nomor surat permohonan</label><input data-b="permohonan.no"></div>
+        <div class="f"><label>Tanggal surat permohonan</label><input type="date" data-b="permohonan.tgl"></div>
+      </div>
+      <div class="row" id="suratWrap"></div>
+    </div>
+  </div>
+
+  <div class="step" data-s="1">
+    <div class="scorebar">
+      <span class="sm"><b id="sbDone">0</b> dinilai</span>
+      <div class="prog"><i id="sbProg"></i></div>
+      <span id="sbTem" class="badge b-na">-</span>
+    </div>
+    <div class="card" style="padding:12px 14px">
+      <h3 style="margin:0">I. Komponen Utama: Alat Proteksi Kebakaran</h3>
+      <div class="legend"><span><b class="lg B">B</b> Baik / sesuai</span><span><b class="lg K">K</b> Kurang / perlu perbaikan</span>
+        <span><b class="lg T">T</b> Tidak ada / tidak berfungsi</span><span><b class="lg N">N/A</b> Tidak dipersyaratkan</span></div>
+    </div>
+    <div id="utamaWrap"></div>
+    <div class="card" style="padding:12px 14px;margin-top:16px">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Pemeriksaan lainnya</h3>
+        <span><button class="btn sm" onclick="setSisa('B')">Sisa → Baik</button> <button class="btn sm" onclick="setSisa('N')">Sisa → N/A</button></span></div>
+    </div>
+    <div id="checklist"></div>
+  </div>
+
+  <div class="step" data-s="2">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h3 style="margin:0">Temuan & Rekomendasi</h3>
+        <button class="btn sm" onclick="susunOtomatis()">✨ Susun otomatis</button>
+      </div>
+      <div class="f"><label>Temuan <span class="sm mut">(tersusun otomatis dari pemeriksaan; bisa diedit)</span></label><textarea data-b="temuan" style="min-height:260px"></textarea></div>
+      <div class="f"><label>Rekomendasi</label><textarea data-b="rekomendasi" style="min-height:160px"></textarea></div>
+      <div class="grid g2"><div class="f"><label>Tindak lanjut rekomendasi pemeriksaan proteksi kebakaran</label><input type="date" data-b="batasPerbaikan">
+        <div class="sm mut">Otomatis dihitung dalam hari kerja dari tanggal pemeriksaan (jumlahnya diatur di Pengaturan → Isi BAP); bisa diubah</div></div></div>
+      <div class="f"><label>Catatan tambahan</label><textarea data-b="catatan" style="min-height:70px"></textarea></div>
+    </div>
+    <div class="card">
+      <h3>📷 Dokumentasi umum</h3>
+      <div class="row">
+        <label class="camlbl"><svg class="i"><use href="#i-cam"/></svg>Kamera<input type="file" accept="image/*" capture="environment" onchange="addFoto(event,null,1)"></label>
+        <label class="camlbl"><svg class="i"><use href="#i-img"/></svg>Upload<input type="file" accept="image/*" multiple onchange="addFoto(event,null)"></label>
+      </div>
+      <div class="thumbs" id="fotoUmum"></div>
+    </div>
+  </div>
+
+  <div class="step" data-s="3">
+    <div class="card">
+      <h3>Penanggung Jawab Bangunan Gedung</h3>
+      <div class="sm" id="pjInfo" style="margin-bottom:10px"></div>
+      <label>Tanda tangan penanggung jawab</label>
+      <div class="padwrap" id="padP" onclick="bukaTtd('P')"></div>
+      <button class="btn sm" style="margin-top:8px" onclick="clearPad('P')">Hapus tanda tangan</button>
+    </div>
+    <div class="card">
+      <h3>Tim Pemeriksa <span class="pill" id="timLabel"></span></h3>
+      <div class="f"><label>Ketua Tim</label><select id="selKetua" onchange="setPetugas(0,this.value)"></select></div>
+      <label>Tanda tangan Ketua Tim</label>
+      <div class="padwrap" id="padK" onclick="bukaTtd('K')"></div>
+      <button class="btn sm" style="margin-top:8px" onclick="clearPad('K')">Hapus tanda tangan</button>
+      <div id="anggotaWrap" style="margin-top:14px"></div>
+      <button class="btn sm" onclick="addPetugas()">➕ Tambah petugas pemeriksa</button>
+    </div>
+  </div>
+
+  <div class="step" data-s="4">
+    <div class="card" id="ringkasan"></div>
+    <div class="card" id="hasilBox" style="display:none"></div>
+    <div class="row">
+      <button class="btn pri big" id="btnBAP" onclick="simpanBAP()">📄 Simpan & Buat BAP Sementara (PDF)</button>
+      <button class="btn" onclick="resetDraft()">🗑️ Buang draft</button>
+    </div>
+  </div>
+
+  <div class="navbtns">
+    <button class="btn" id="bPrev" onclick="go(curStep-1)">← Sebelumnya</button>
+    <span class="sm mut" id="draftInfo"></span>
+    <button class="btn pri" id="bNext" onclick="go(curStep+1)">Berikutnya →</button>
+  </div>
+</section>
+
+<!-- ===== RIWAYAT ===== -->
+<section class="page" id="p-riwayat">
+  <div class="card">
+    <div class="row">
+      <input class="grow" id="qR" placeholder="🔎 Cari no. BAP / gedung…" oninput="renderRiwayat()">
+      <select id="fR" style="width:auto" onchange="renderRiwayat()">
+        <option value="">Semua hasil</option><option value="ada">Ada temuan</option><option value="tanpa">Tanpa temuan</option></select>
+      <select id="fRS" style="width:auto" onchange="renderRiwayat()">
+        <option value="">Semua status</option><option>Menunggu Perbaikan</option><option>Sudah Diperbaiki</option>
+        <option>Diperiksa Ulang</option><option>Selesai</option></select>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" onclick="exportRekap()">📊 Rekap Excel → Google Drive</button></div>
+  </div>
+  <div class="card list" id="rList"></div>
+</section>
+
+<!-- ===== PENGATURAN ===== -->
+<section class="page" id="p-set">
+  <div class="card">
+    <h3>🎨 Tampilan</h3>
+    <div class="seg" id="temaSeg"><button data-t="auto" onclick="setTema('auto')">Ikuti HP</button><button data-t="light" onclick="setTema('light')">☀️ Terang</button><button data-t="dark" onclick="setTema('dark')">🌙 Gelap</button></div>
+  </div>
+  <div class="card">
+    <h3>👥 Tim & penomoran BAP</h3>
+    <div class="grid g2">
+      <div class="f"><label>Tim aktif di HP ini</label><select data-set="tim"><option value="1">Tim 1</option><option value="2">Tim 2</option><option value="3">Tim 3</option><option value="4">Tim 4</option></select></div>
+      <div class="f"><label>Kode bidang pada nomor</label><input data-set="kodeTim" placeholder="PENCEGAHAN"></div>
+      <div class="f" style="grid-column:1/-1"><label>Format nomor BAP</label><input data-set="formatNomor">
+        <div class="sm mut">Kode: {seq} = nomor urut · {tim} = nomor tim · {kode} · {bulan} · {bulanRomawi} · {tahun}</div></div>
+      <div class="f" style="grid-column:1/-1"><label id="folderLbl">Link folder Google Drive tempat BAP disimpan</label><input id="setFolder" placeholder="https://drive.google.com/drive/folders/…"></div>
+    </div>
+    <div class="hint">Nama file BAP: <b>BAPS - tahunbulantanggal nama gedung</b> (mis. <i>BAPS - 20261224 Mall Sejahtera.pdf</i>). Nomor urut dihitung dari <b>jumlah file BAPS tahun ini di folder Drive tim</b>, jadi gunakan <b>satu folder Drive untuk setiap tim</b> (link folder diisi per tim). Folder dibagikan <b>"Siapa saja yang memiliki link" → Viewer</b>, dan semua PDF BAP disimpan ke folder itu tanpa diganti namanya. Kalau tidak ada internet, nomor diambil dari data di HP.</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" onclick="cekNomor()">🔢 Cek nomor berikutnya</button><span class="sm" id="nomorInfo"></span></div>
+    <div class="f" style="margin-top:10px"><label>Nomor urut terakhir yang sudah dipakai tim ini (opsional, kalau Drive belum ada datanya)</label><input type="number" id="seqManual" placeholder="0"></div>
+  </div>
+  <div class="card">
+    <h3>📷 Foto</h3>
+    <div class="grid g2">
+      <div class="f"><label>Aplikasi kamera untuk tombol Kamera</label><select id="setKamera" onchange="pilihKamera(this.value)"></select>
+        <div class="sm mut">Pilih aplikasi kamera ber-time stamp yang biasa dipakai tim, atau "Tanya setiap kali".</div></div>
+      <div class="f"><label>Stempel waktu & lokasi dari SIP KE</label><select data-set="stempel"><option value="ya">Ya, tambahkan pada foto kamera</option><option value="tidak">Tidak (pakai stempel aplikasi kamera)</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>👮 Daftar petugas pemeriksa</h3>
+    <div class="f"><label>Satu petugas per baris: Nama [Tab] NIP</label><textarea data-set="daftarPetugas" style="min-height:220px;font-size:13px"></textarea></div>
+  </div>
+  <div class="card">
+    <h3>📗 Sumber data gedung (Google Sheets)</h3>
+    <div class="f"><label>Link Google Sheets</label><input data-set="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/…"></div>
+    <div class="hint">Agar bisa disinkron, spreadsheet harus dibagikan: <b>Bagikan → Akses umum → "Siapa saja yang memiliki link" → Viewer</b>. Kalau spreadsheet ingin tetap privat, pakai <b>📥 Impor Excel/CSV</b> di menu Gedung.</div>
+    <div class="f" style="margin-top:10px"><label>Sheet (tab) data gedung</label><select data-set="sheetName" id="selSheet"></select></div>
+    <div class="sm mut" style="margin-bottom:8px">Pemetaan kolom (dideteksi otomatis):</div>
+    <div class="grid g2" id="mapWrap"></div>
+  </div>
+  <div class="card">
+    <h3>🏛️ Isi BAP</h3>
+    <div class="grid g2">
+      <div class="f" style="grid-column:1/-1"><label>Nama instansi (dipakai di kalimat pembuka BAP)</label><input data-set="namaInstansi" placeholder="Dinas Pemadam Kebakaran dan Penyelamatan Kota …"></div>
+      <div class="f"><label>Kota (tempat penandatanganan)</label><input data-set="kota"></div>
+      <div class="f"><label>Batas tindak lanjut rekomendasi (hari kerja)</label><input type="number" data-set="batasHariPerbaikan"></div>
+      <div class="f" style="grid-column:1/-1"><label>Hari libur nasional / cuti bersama (satu tanggal per baris, mis. 2027-03-10)</label><textarea data-set="hariLibur" style="min-height:80px" placeholder="2027-03-10&#10;2027-03-11"></textarea>
+        <div class="sm mut">Hari kerja tidak menghitung Sabtu, Minggu, 1 Januari, 1 Mei, 1 Juni, 17 Agustus, 25 Desember, dan tanggal yang ditulis di sini.</div></div>
+      <div class="f" style="grid-column:1/-1"><label>Dasar hukum (satu per baris)</label><textarea data-set="dasarHukum"></textarea></div>
+      <div class="f" style="grid-column:1/-1"><label>Rekomendasi wajib (selalu dicantumkan di akhir rekomendasi, satu per baris)</label><textarea data-set="rekWajib" style="min-height:120px"></textarea></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🧩 File pengaturan tim</h3>
+    <p class="sm mut" style="margin-top:0">Satu file berisi daftar petugas (nama + NIP), link data gedung, penomoran, folder Drive, dasar hukum, dan rekomendasi wajib. Bagikan ke HP/iPhone anggota tim lewat jalur tertutup (mis. grup WhatsApp dinas), lalu impor di HP tersebut. Data BAP, foto, dan jadwal tidak ikut.</p>
+    <div class="row">
+      <button class="btn" onclick="bagikanPengaturan()">📤 Bagikan file pengaturan</button>
+      <label class="btn" style="margin:0;color:var(--tx)">📥 Impor file pengaturan<input type="file" accept=".json,application/json" style="display:none" onchange="imporPengaturan(event)"></label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>💾 Cadangan data</h3>
+    <p class="sm mut" style="margin-top:0">Semua data tersimpan di HP ini. Buat cadangan berkala ke Google Drive. Cadangan juga bisa dipakai untuk memindahkan data ke HP lain.</p>
+    <div class="row">
+      <button class="btn" onclick="backup()">⬆️ Cadangkan ke Drive</button>
+      <label class="btn" style="margin:0;color:var(--tx)">⬇️ Pulihkan dari file<input type="file" accept=".json,application/json" style="display:none" onchange="restore(event)"></label>
+    </div>
+  </div>
+  <button class="btn pri big" onclick="simpanSetting()">💾 Simpan pengaturan</button>
+  <p class="sm mut" style="text-align:center">SIP KE Web v1.4.1 (Sistem Inspeksi Proteksi Kebakaran) · data tersimpan offline di perangkat</p>
+</section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this && !this.dataset.lock)closeModal()"><div class="box">
+  <div class="hd"><h3 id="mTitle"></h3><button class="btn sm" id="mClose" onclick="closeModal()">✕</button></div>
+  <div id="mBody"></div>
+</div></div>
+<div id="overlay"><div class="spin"></div><div id="ovText">Memproses…</div></div>
+<div id="toast"></div>
+<div class="modal" id="fileBox" onclick="if(event.target===this)tutupFile()"><div class="box">
+  <div class="hd"><h3 id="fbTtl">📄 File siap</h3><button class="btn sm" onclick="tutupFile()">✕</button></div>
+  <div class="sm mut" id="fbName" style="word-break:break-all"></div>
+  <div class="fbbtn">
+    <button class="btn pri big" id="fbShare" onclick="fbShare()">📤 Bagikan / Simpan<small>File, Google Drive, WhatsApp, Cetak</small></button>
+    <a class="btn big" id="fbOpen" target="_blank" rel="noopener">📕 Buka / lihat</a>
+    <a class="btn" id="fbDl">⬇️ Unduh ke perangkat</a>
+  </div>
+</div></div>
+<div id="ttdBox"><div class="sheet">
+  <h3 id="ttdTtl">Tanda tangan</h3>
+  <div class="ttdwrap"><canvas id="ttdCanvas"></canvas></div>
+  <div class="nmline" id="ttdNama"></div>
+  <div class="row" style="justify-content:space-between">
+    <button class="btn" onclick="ttdHapus()">Hapus</button>
+    <span class="row"><button class="btn" onclick="ttdTutup()">Batal</button><button class="btn pri" onclick="ttdSimpan()">✔ Simpan</button></span>
+  </div>
+</div></div>
+
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.plugin.autotable.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="config.js"></script>
+<script src="checklist.js"></script>
+<script src="pdf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "SIP KE - Sistem Inspeksi Proteksi Kebakaran",
+  "short_name": "SIP KE",
+  "description": "Inspeksi proteksi kebakaran bangunan gedung dan BAP Sementara, bisa offline.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E0321C",
+  "theme_color": "#D2301C",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
