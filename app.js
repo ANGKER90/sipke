@@ -92,7 +92,7 @@ function renderWebInfo(){
   if (IOS && !STANDALONE) h.push('<div class="card webcard"><b>📲 Pasang SIP KE ke Layar Utama</b><p class="sm">Di Safari ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) → <b>Tambah ke Layar Utama</b> → <b>Tambah</b>. ' +
     'Setelah itu selalu buka SIP KE dari ikonnya: bisa dipakai <b>offline</b> dan data tidak dihapus otomatis oleh Safari.</p></div>');
   if (!String(SET.daftarPetugas || '').trim()) h.push('<div class="card webcard"><b>👮 Daftar petugas belum ada</b><p class="sm">Minta <b>file pengaturan tim</b> (<i>Pengaturan SIP KE ….json</i>) dari koordinator, simpan ke <b>File</b>, lalu impor di sini. Isinya daftar petugas, link data gedung, dan penomoran.</p>' +
-    '<label class="btn pri" style="margin:0">📥 Impor file pengaturan<input type="file" accept=".json,application/json" style="display:none" onchange="imporPengaturan(event)"></label></div>');
+    '<label class="btn pri" style="margin:0">📥 Impor file pengaturan<input type="file" style="display:none" onchange="imporPengaturan(event)"></label></div>');
   el.innerHTML = h.join('');
 }
 
@@ -118,7 +118,7 @@ function imporPengaturan(ev){
   const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
   const fr = new FileReader();
   fr.onload = async () => {
-    try { const o = JSON.parse(fr.result);
+    try { let o; try { o = JSON.parse(fr.result); } catch(_) { throw new Error('"' + f.name + '" bukan file pengaturan SIP KE (.json)'); }
       if ((o.app !== 'SIP KE' && o.app !== 'SIP-DAMKAR') || !o.settings) throw new Error('bukan file pengaturan SIP KE');
       if (o.jenis !== 'pengaturan' && !confirm('Ini file cadangan lengkap. Ambil pengaturannya saja?')) return;
       await terapkanPengaturan(o);
@@ -1337,7 +1337,8 @@ function restore(ev){
   busy(true, 'Memulihkan…'); const fr = new FileReader();
   fr.onload = async () => {
     try {
-      const o = JSON.parse(fr.result); if (o.app !== 'SIP KE' && o.app !== 'SIP-DAMKAR') throw new Error('Bukan file cadangan SIP KE');
+      let o; try { o = JSON.parse(fr.result); } catch(_) { throw new Error('"' + f.name + '" bukan file cadangan SIP KE (.json)'); }
+      if (o.app !== 'SIP KE' && o.app !== 'SIP-DAMKAR') throw new Error('Bukan file cadangan SIP KE');
       if (o.jenis === 'pengaturan') { busy(false); await terapkanPengaturan(o); return; }
       for (const k in (o.fotos||{})) await DB.put('foto', o.fotos[k], k);
       for (const k in (o.files||{})) await DB.put('file', o.files[k], k);

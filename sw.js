@@ -1,6 +1,6 @@
 /* SIP KE: penyimpan offline. Semua berkas aplikasi disimpan di perangkat saat pertama dibuka,
    jadi aplikasi tetap terbuka tanpa sinyal. Versi berganti setiap build, cache lama dihapus. */
-const V = 'sipke-1.4.1-20261225053957';
+const V = 'sipke-1.4.2-20261225054719';
 const ASET = ['./', 'index.html', 'style.css', 'config.js', 'checklist.js', 'pdf.js', 'app.js',
   'lib/jspdf.umd.min.js', 'lib/jspdf.plugin.autotable.min.js', 'lib/xlsx.full.min.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];

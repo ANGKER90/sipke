@@ -318,7 +318,7 @@ try { var t = localStorage.getItem('tema') || 'auto'; document.documentElement.d
     <p class="sm mut" style="margin-top:0">Satu file berisi daftar petugas (nama + NIP), link data gedung, penomoran, folder Drive, dasar hukum, dan rekomendasi wajib. Bagikan ke HP/iPhone anggota tim lewat jalur tertutup (mis. grup WhatsApp dinas), lalu impor di HP tersebut. Data BAP, foto, dan jadwal tidak ikut.</p>
     <div class="row">
       <button class="btn" onclick="bagikanPengaturan()">📤 Bagikan file pengaturan</button>
-      <label class="btn" style="margin:0;color:var(--tx)">📥 Impor file pengaturan<input type="file" accept=".json,application/json" style="display:none" onchange="imporPengaturan(event)"></label>
+      <label class="btn" style="margin:0;color:var(--tx)">📥 Impor file pengaturan<input type="file" style="display:none" onchange="imporPengaturan(event)"></label>
     </div>
   </div>
   <div class="card">
@@ -326,11 +326,11 @@ try { var t = localStorage.getItem('tema') || 'auto'; document.documentElement.d
     <p class="sm mut" style="margin-top:0">Semua data tersimpan di HP ini. Buat cadangan berkala ke Google Drive. Cadangan juga bisa dipakai untuk memindahkan data ke HP lain.</p>
     <div class="row">
       <button class="btn" onclick="backup()">⬆️ Cadangkan ke Drive</button>
-      <label class="btn" style="margin:0;color:var(--tx)">⬇️ Pulihkan dari file<input type="file" accept=".json,application/json" style="display:none" onchange="restore(event)"></label>
+      <label class="btn" style="margin:0;color:var(--tx)">⬇️ Pulihkan dari file<input type="file" style="display:none" onchange="restore(event)"></label>
     </div>
   </div>
   <button class="btn pri big" onclick="simpanSetting()">💾 Simpan pengaturan</button>
-  <p class="sm mut" style="text-align:center">SIP KE Web v1.4.1 (Sistem Inspeksi Proteksi Kebakaran) · data tersimpan offline di perangkat</p>
+  <p class="sm mut" style="text-align:center">SIP KE Web v1.4.2 (Sistem Inspeksi Proteksi Kebakaran) · data tersimpan offline di perangkat</p>
 </section>
 </main>
 
